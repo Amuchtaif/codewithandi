@@ -23,6 +23,7 @@
   --container-color: #fff;
   --scroll-bar-color: hsl(var(--hue-color), 12%, 90%);
   --scroll-thumb-color: hsl(var(--hue-color), 12%, 80%);
+  --footer-border: hsl(var(--hue-color), 16%, 90%);
 
   /*========== Font and typography ==========*/
   --body-font: 'Poppins', sans-serif;
@@ -80,6 +81,7 @@ body.dark-theme {
   --container-color: hsl(var(--hue-color), 29%, 16%);
   --scroll-bar-color: hsl(var(--hue-color), 12%, 48%);
   --scroll-thumb-color: hsl(var(--hue-color), 12%, 36%);
+  --footer-border: hsl(var(--hue-color), 18%, 20%);
 }
 
 /*========== Button Dark/Light ==========*/
@@ -918,59 +920,96 @@ img {
 
 /*==================== FOOTER ====================*/
 .footer {
-  padding-top: 2rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--footer-border);
+  padding: 2rem 0;
 }
 
 .footer__container {
-  row-gap: 3.5rem;
+  max-width: 968px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
 }
 
-.footer__bg {
-  background-color: var(--first-color-second);
-  padding: 2rem 0 3rem;
+.footer__brand {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
 }
 
 .footer__title {
-  font-size: var(--h1-font-size);
-  margin-bottom: var(--mb-0-25);
+  font-size: var(--normal-font-size);
+  font-weight: var(--font-semi-bold);
+  color: var(--title-color);
+  transition: color .2s ease;
 }
 
-.footer__subtitle {
-  font-size: var(--small-font-size);
-}
-
-.footer__links {
-  display: flex;
-  flex-direction: column;
-  row-gap: 1.5rem;
-}
-
-footer__links:hover {
-  color: var(--first-color-lighter);
-}
-
-.footer__social {
-  font-size: 1.25rem;
-  margin-right: var(--mb-1-5);
-}
-
-.footer__social:hover {
-  color: var(--first-color-lighter);
+.footer__title:hover {
+  color: var(--first-color);
 }
 
 .footer__copy {
   font-size: var(--smaller-font-size);
-  text-align: center;
   color: var(--text-color-light);
-  margin-top: var(--mb-3);
 }
 
-.footer__title,
-.footer__subtitle,
-.footer__link,
-.footer__social,
-.footer__copy {
-  color: #fff;
+.footer__links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.footer__link {
+  font-size: var(--small-font-size);
+  font-weight: var(--font-medium);
+  color: var(--text-color);
+  transition: color .2s ease;
+}
+
+.footer__link:hover,
+.footer__link:focus-visible {
+  color: var(--first-color);
+}
+
+.footer__socials {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.footer__social {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: .5rem;
+  color: var(--text-color);
+  font-size: 1.2rem;
+  transition: color .2s ease, background-color .2s ease;
+}
+
+.footer__social:hover,
+.footer__social:focus-visible {
+  color: var(--first-color);
+  background-color: var(--input-color);
+}
+
+.footer__title:focus-visible,
+.footer__link:focus-visible,
+.footer__social:focus-visible {
+  outline: 2px solid var(--first-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__title,
+  .footer__link,
+  .footer__social {
+    transition: none;
+  }
 }
 
 /*========== SCROLL UP ==========*/
@@ -1101,8 +1140,7 @@ footer__links:hover {
   .skills__container,
   .portfolio__content,
   .project__container,
-  .contact__container,
-  .footer__container {
+  .contact__container {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1270,24 +1308,12 @@ footer__links:hover {
   }
 
   .footer__container {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .footer__bg {
-    padding: 3rem 0 3.5rem;
+    flex-direction: row;
+    justify-content: space-between;
   }
 
   .footer__links {
-    flex-direction: row;
-    column-gap: 2rem;
-  }
-
-  .footer__socials {
-    justify-self: flex-end;
-  }
-
-  .footer__copy {
-    margin-top: 4.5rem;
+    gap: 2rem;
   }
 }
 
