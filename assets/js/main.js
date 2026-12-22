@@ -186,26 +186,46 @@ themeButton.addEventListener('click', () => {
     localStorage.setItem('selected-icon', getCurrentIcon())
 })
 
-/*==================== CONTACT FORM (FORMSPREE) ====================*/
+/*==================== TOAST & CONTACT FORM (FORMSPREE) ====================*/
+const toast = document.getElementById('toast')
+const toastIcon = document.getElementById('toast-icon')
+const toastMessage = document.getElementById('toast-message')
+const toastClose = document.getElementById('toast-close')
+let toastTimer
+
+function showToast(message, type = 'success') {
+    if (!toast || !toastIcon || !toastMessage) return
+    clearTimeout(toastTimer)
+    toastMessage.textContent = message
+    toastIcon.className = `uil ${type === 'success' ? 'uil-check-circle' : 'uil-exclamation-circle'} toast__icon`
+    toast.className = `toast toast--${type} toast--show`
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('toast--show')
+    }, 4000)
+}
+
+if (toastClose && toast) {
+    toastClose.addEventListener('click', () => {
+        clearTimeout(toastTimer)
+        toast.classList.remove('toast--show')
+    })
+}
+
 const contactForm = document.getElementById('contact-form')
 const contactSubmit = document.getElementById('contact-submit')
-const contactStatus = document.getElementById('contact-status')
 
-if (contactForm && contactSubmit && contactStatus) {
+if (contactForm && contactSubmit) {
     contactForm.addEventListener('submit', async (e) => {
         e.preventDefault()
 
         if (contactForm.action.includes('YOUR_FORM_ID')) {
-            contactStatus.textContent = 'Form belum terhubung. Ganti YOUR_FORM_ID dengan endpoint Formspree kamu.'
-            contactStatus.className = 'contact__status contact__status--error'
+            showToast('Form belum terhubung. Ganti YOUR_FORM_ID dengan endpoint Formspree kamu.', 'error')
             return
         }
 
         const originalHTML = contactSubmit.innerHTML
         contactSubmit.disabled = true
         contactSubmit.textContent = 'Sending...'
-        contactStatus.textContent = ''
-        contactStatus.className = 'contact__status'
 
         try {
             const response = await fetch(contactForm.action, {
@@ -216,15 +236,12 @@ if (contactForm && contactSubmit && contactStatus) {
 
             if (response.ok) {
                 contactForm.reset()
-                contactStatus.textContent = 'Pesan berhasil terkirim. Terima kasih!'
-                contactStatus.className = 'contact__status contact__status--success'
+                showToast('Pesan berhasil terkirim. Terima kasih!', 'success')
             } else {
-                contactStatus.textContent = 'Gagal mengirim pesan. Silakan coba lagi.'
-                contactStatus.className = 'contact__status contact__status--error'
+                showToast('Gagal mengirim pesan. Silakan coba lagi.', 'error')
             }
         } catch {
-            contactStatus.textContent = 'Koneksi bermasalah. Silakan coba lagi.'
-            contactStatus.className = 'contact__status contact__status--error'
+            showToast('Koneksi bermasalah. Silakan coba lagi.', 'error')
         } finally {
             contactSubmit.disabled = false
             contactSubmit.innerHTML = originalHTML
